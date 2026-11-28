@@ -76,6 +76,17 @@ void main() {
     }
   });
 
+  test('API error envelope is rejected even if it includes a result', () async {
+    await expectLater(withResponse(jsonResponse({
+      'error': 'test error', 'results': [sampleJson()],
+    })).fetch(), throwsA(failure(RandomUserFailure.invalid)));
+  });
+
+  test('Invalid UTF-8 response is rejected', () async {
+    await expectLater(withResponse(http.Response.bytes([0xff], 200)).fetch(),
+        throwsA(failure(RandomUserFailure.invalid)));
+  });
+
   test('Client exception maps to a network failure', () async {
     final client = MockClient((_) async => throw http.ClientException('offline'));
     addTearDown(client.close);

@@ -16,7 +16,7 @@ class ResourceDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final rating = resource.rating.toStringAsFixed(1);
     return Scaffold(
-      appBar: AppBar(title: const Text('Resource Detail')),
+      appBar: AppStyle.pageAppBar(context, 'Resource Detail'),
       body: CampusPageBody(
         scrollKey: const ValueKey('resourceDetailScroll'),
         children: [

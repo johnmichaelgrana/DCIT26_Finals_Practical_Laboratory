@@ -70,6 +70,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Check your internet connection and try again.'), findsOneWidget);
     expect(find.text('Retry'), findsOneWidget);
+    await tester.ensureVisible(refresh);
+    await tester.pump();
     await tester.tap(refresh);
     await tester.pumpAndSettle();
     expect(find.text('Alex Morgan'), findsOneWidget);
@@ -85,11 +87,15 @@ void main() {
     }
     await tester.pumpWidget(harness(load));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(refresh);
+    await tester.pump();
     await tester.tap(refresh);
     await tester.pumpAndSettle();
     expect(find.text('Alex Morgan'), findsOneWidget);
     expect(find.text('Refresh unsuccessful'), findsOneWidget);
     expect(find.text('Previous profile is still displayed.'), findsOneWidget);
+    await tester.ensureVisible(refresh);
+    await tester.pump();
     await tester.tap(refresh);
     await tester.pumpAndSettle();
     expect(find.text('Sam Morgan'), findsOneWidget);
@@ -103,6 +109,33 @@ void main() {
     pending.complete(user('Alex'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Disposal before failed response does not update disposed state',
+      (tester) async {
+    final pending = Completer<RandomUser>();
+    await tester.pumpWidget(harness(() => pending.future));
+    await tester.pumpWidget(const SizedBox.shrink());
+    pending.completeError(const RandomUserException(RandomUserFailure.network));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Unexpected loader exception offers generic retry', (tester) async {
+    var requests = 0;
+    await tester.pumpWidget(harness(() async {
+      if (++requests == 1) throw StateError('internal test detail');
+      return user('Alex');
+    }));
+    await tester.pumpAndSettle();
+    expect(find.text('Unable to load the profile. Please try again.'), findsOneWidget);
+    expect(find.textContaining('internal test detail'), findsNothing);
+    await tester.ensureVisible(refresh);
+    await tester.pump();
+    await tester.tap(refresh);
+    await tester.pumpAndSettle();
+    expect(find.text('Alex Morgan'), findsOneWidget);
+    expect(requests, 2);
   });
 
   testWidgets('Home navigation stays usable and keeps community state while offline',
@@ -167,6 +200,11 @@ void main() {
     expect(image.semanticLabel, 'Generated community profile picture');
     const child = SizedBox();
     expect(image.loadingBuilder!(context, child, null), same(child));
+    expect(image.frameBuilder!(context, child, 0, false), same(child));
+    expect(image.frameBuilder!(context, child, null, true), same(child));
+    final waiting = image.frameBuilder!(context, child, null, false) as ColoredBox;
+    expect((waiting.child as Semantics).properties.label, 'Loading profile picture');
+    expect(image.loadingBuilder!(context, waiting, null), same(waiting));
     final loading = image.loadingBuilder!(context, child,
         const ImageChunkEvent(cumulativeBytesLoaded: 1)) as ColoredBox;
     expect((loading.child as Semantics).properties.label, 'Loading profile picture');

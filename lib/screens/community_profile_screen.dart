@@ -20,7 +20,7 @@ class CommunityProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Community Profile')),
+      appBar: AppStyle.pageAppBar(context, 'Community Profile'),
       body: CampusPageBody(
         scrollKey: const ValueKey('communityDetailScroll'),
         children: [

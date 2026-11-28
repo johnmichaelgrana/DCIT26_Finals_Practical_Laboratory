@@ -95,6 +95,20 @@ class AppStyle {
     fontWeight: FontWeight.w700,
   );
 
+  // Reserve extra vertical space for enlarged toolbar text. The title may
+  // wrap to two lines on a narrow device without moving the back/menu action.
+  static AppBar pageAppBar(BuildContext context, String title) {
+    final scaled = MediaQuery.textScalerOf(context).scale(20);
+    final desiredHeight = scaled <= 24 ? kToolbarHeight : scaled * 2.4 + 8;
+    final halfScreen = MediaQuery.sizeOf(context).height / 2;
+    final maximum = halfScreen < kToolbarHeight ? kToolbarHeight : halfScreen;
+    final height = desiredHeight > maximum ? maximum : desiredHeight;
+    return AppBar(
+      toolbarHeight: height,
+      title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
+    );
+  }
+
   static ThemeData lightTheme() {
     return ThemeData(
       useMaterial3: true,

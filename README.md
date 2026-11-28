@@ -7,7 +7,7 @@ navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 11 (UI/UX refinement)
+## Development status — Phase 12 (source audit and test preparation)
 
 All five screens and the Lab 5–7 application requirements are represented in
 source: Home, My Profile, About, Resource Detail and Community Profile Detail.
@@ -25,7 +25,12 @@ Loading and error panels have distinct visual treatments; failed refresh still
 retains the selectable previous profile. Avatar loading and failure have
 specific accessibility labels. The original student data, resource records,
 primary palette, API service and navigation behavior are unchanged.
-There are 73 prepared tests in total; none have been executed in this environment.
+Phase 12 audits the complete source and test suite. It tightens HTTPS image
+URL validation, rejects API error envelopes, adds pre-first-frame avatar loading,
+allows more toolbar space at increased text sizes, and improves test visibility
+handling. There are 78 prepared test cases in total; none have been executed
+in this environment. See `AUDIT_REPORT.md` for the requirement
+mapping and unresolved runtime and submission checks.
 
 Pending: SDK-generated Android platform files, dependency resolution, Flutter
 analysis, automated test execution, Android runtime and live API verification,
@@ -39,7 +44,8 @@ One root Navigator registers `/` and `/about`. Home opens My Profile with
 or the AppBar back control. The Drawer closes before navigating. Selecting its
 current entry only closes the Drawer. About is pushed onto the existing Home
 route; its Home menu entry and Go Home button pop back to that route rather
-than recreating it. This preserves Home's scroll position and API state.
+than recreating it. This preserves Home's route and API state, with scroll offset retained when
+content dimensions remain unchanged.
 
 ## Campus resources — Lab 6
 
@@ -62,7 +68,8 @@ return paths and responsive layouts.
 `RandomUserService` performs an HTTPS GET at `https://randomuser.me/api` with
 one result and top-level field filtering. Its default timeout is 15 seconds.
 The response status, JSON structure, results and essential name/image fields
-are checked before a typed `RandomUser` is returned. Missing individual detail
+are checked before a typed `RandomUser` is returned. Network image URLs must
+use HTTPS and may not contain embedded credentials. Missing individual detail
 fields become empty strings and appear as Not provided in details. The `login` object can
 still contain unwanted nested fields in the transient response, but only username
 and UUID are mapped. No raw response is stored or logged.
@@ -137,7 +144,7 @@ is imported from the optional handoff bundle, commit the SDK-generated platform
 files and integration changes separately instead of recreating that same commit.
 Create the actual GitHub repository using the instructor's visibility setting,
 configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 11.
+No remote push or group contribution is claimed in Phase 12.
 
 ## Group information
 
@@ -160,4 +167,4 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 11 development package is not the official submission.
+This Phase 12 development package is not the official submission.

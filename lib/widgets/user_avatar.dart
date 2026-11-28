@@ -21,28 +21,34 @@ class UserAvatar extends StatelessWidget {
                 url,
                 fit: BoxFit.cover,
                 semanticLabel: 'Generated community profile picture',
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return ColoredBox(
-                    color: AppStyle.paleGreen,
-                    child: Semantics(
-                      label: 'Loading profile picture',
-                      child: const Center(
-                        child: SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2,
-                              color: AppStyle.green),
-                        ),
-                      ),
-                    ),
-                  );
+                // A null chunk event can precede the first decoded frame.
+                // Keep the loading indicator visible during that interval.
+                frameBuilder: (context, child, frame, synchronouslyLoaded) {
+                  if (synchronouslyLoaded || frame != null) return child;
+                  return _loading();
                 },
+                loadingBuilder: (context, child, progress) =>
+                    progress == null ? child : _loading(),
                 errorBuilder: (context, error, stackTrace) => _fallback(),
               ),
       ),
     );
   }
+
+  Widget _loading() => ColoredBox(
+        color: AppStyle.paleGreen,
+        child: Semantics(
+          label: 'Loading profile picture',
+          child: const Center(
+            child: SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2,
+                  color: AppStyle.green),
+            ),
+          ),
+        ),
+      );
 
   Widget _fallback() => ColoredBox(
         key: const ValueKey('avatarFallback'),

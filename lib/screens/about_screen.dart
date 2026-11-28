@@ -11,7 +11,7 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About')),
+      appBar: AppStyle.pageAppBar(context, 'About'),
       drawer: const AppDrawer(currentRoute: '/about'),
       body: CampusPageBody(
         scrollKey: const ValueKey('aboutScroll'),

@@ -52,7 +52,7 @@ class RandomUserService {
         throw const RandomUserException(RandomUserFailure.server);
       }
       final Object? decoded = jsonDecode(utf8.decode(response.bodyBytes));
-      if (decoded is! Map<String, dynamic>) {
+      if (decoded is! Map<String, dynamic> || decoded.containsKey('error')) {
         throw const RandomUserException(RandomUserFailure.invalid);
       }
       final results = decoded['results'];

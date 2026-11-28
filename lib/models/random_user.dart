@@ -40,9 +40,11 @@ class RandomUser {
     final uri = Uri.tryParse(pictureUrl);
 
     if (firstName.isEmpty || lastName.isEmpty || uri == null ||
-        (uri.scheme != 'https' && uri.scheme != 'http') ||
+        uri.scheme != 'https' ||
         !uri.hasAuthority || uri.host.isEmpty || uri.userInfo.isNotEmpty ||
-        RegExp(r'\s').hasMatch(pictureUrl)) {
+        RegExp(r'^https://[^/?#]*@', caseSensitive: false).hasMatch(pictureUrl) ||
+        (uri.hasPort && (uri.port < 1 || uri.port > 65535)) ||
+        RegExp(r'[\s\x00-\x1f\x7f]').hasMatch(pictureUrl)) {
       throw const FormatException('Incomplete profile identity or image URL');
     }
 

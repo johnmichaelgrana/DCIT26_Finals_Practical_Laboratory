@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Campus Companion')),
+      appBar: AppStyle.pageAppBar(context, 'Campus Companion'),
       drawer: const AppDrawer(currentRoute: '/'),
       body: CampusPageBody(
         scrollKey: const ValueKey('homeScroll'),

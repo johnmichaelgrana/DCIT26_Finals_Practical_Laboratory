@@ -11,7 +11,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Profile')),
+      appBar: AppStyle.pageAppBar(context, 'My Profile'),
       body: CampusPageBody(
         scrollKey: const ValueKey('profileScroll'),
         children: [

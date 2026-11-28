@@ -123,7 +123,9 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2.5;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await launch(tester);
-    await revealAndTap(tester, find.byKey(const ValueKey('RES-002')));
+    // A resource card can be taller than the viewport at 2.5x text.
+    // Reveal its tappable title instead of assuming the card center is visible.
+    await revealAndTap(tester, find.text(campusResources[1].title));
     verifyDetails(tester, campusResources[1]);
     await tester.ensureVisible(find.text(campusResources[1].description));
     await tester.pumpAndSettle();

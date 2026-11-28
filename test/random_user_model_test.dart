@@ -45,7 +45,9 @@ void main() {
 
   test('Rejects missing, relative, unsupported and malformed image URLs', () {
     for (final url in ['', '/photo.jpg', 'file:///photo.jpg', 'https://',
-      'https://user:secret@example.com/a.jpg', 'https://example.com/a b.jpg']) {
+      'https://user:secret@example.com/a.jpg', 'https://example.com/a b.jpg',
+      'http://example.com/a.jpg', 'https://@example.com/a.jpg',
+      'https://example.com:99999/a.jpg', 'https://example.com:0/a.jpg']) {
       final json = sampleJson()..['picture'] = {'large': url};
       expect(() => RandomUser.fromJson(json), throwsFormatException);
     }

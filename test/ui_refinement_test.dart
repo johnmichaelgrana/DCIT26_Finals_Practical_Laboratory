@@ -67,6 +67,7 @@ void main() {
         AppStyle.errorSurface);
     expect(find.text('Retry'), findsOneWidget);
     await tester.ensureVisible(button);
+    await tester.pump();
     await tester.tap(button);
     await tester.pumpAndSettle();
     expect(error, findsNothing);
@@ -75,6 +76,21 @@ void main() {
     expect(tester.widget<ElevatedButton>(button).style!.backgroundColor!.resolve({}),
         Colors.white);
     expect(requests, 2);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Toolbar reserves additional height for large text', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    tester.platformDispatcher.textScaleFactorTestValue = 2.5;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(testApp);
+    await tester.pumpAndSettle();
+    final appBar = tester.widget<AppBar>(find.byType(AppBar));
+    expect(appBar.toolbarHeight, greaterThan(kToolbarHeight));
+    expect(find.byTooltip('Open navigation menu').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
