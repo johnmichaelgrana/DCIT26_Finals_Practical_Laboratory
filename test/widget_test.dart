@@ -5,6 +5,8 @@ import 'package:campus_companion_finals/data/student_data.dart';
 import 'package:campus_companion_finals/main.dart';
 import 'package:campus_companion_finals/theme/app_style.dart';
 
+import 'support/test_app.dart';
+
 void main() {
   test('Midterm sample student fields are preserved', () {
     expect(StudentData.name, 'Juan Dela Cruz');
@@ -35,7 +37,7 @@ void main() {
   });
 
   testWidgets('Foundation opens the branded Home screen', (tester) async {
-    await tester.pumpWidget(const CampusCompanionApp());
+    await tester.pumpWidget(testApp);
     await tester.pumpAndSettle();
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
@@ -55,7 +57,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const CampusCompanionApp());
+    await tester.pumpWidget(testApp);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('homeScroll')), findsOneWidget);
     expect(tester.takeException(), isNull);

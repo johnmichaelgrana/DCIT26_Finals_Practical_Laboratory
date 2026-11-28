@@ -4,13 +4,16 @@ import '../data/campus_resources.dart';
 import '../data/student_data.dart';
 import '../theme/app_style.dart';
 import '../widgets/app_drawer.dart';
+import '../widgets/community_profile_card.dart';
 import '../widgets/resource_card.dart';
 import 'profile_screen.dart';
 import 'resource_detail_screen.dart';
 
 // Lab 5: Home is the root route. Future feature sections share this scroll view.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.loadCommunityProfile});
+
+  final RandomUserLoader? loadCommunityProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -146,6 +149,13 @@ class HomeScreen extends StatelessWidget {
                     'Illustrative campus resource data and ratings.',
                     style: TextStyle(color: AppStyle.muted, fontSize: 12),
                   ),
+                  const SizedBox(height: AppStyle.sectionSpacing),
+                  const Text('Community Profile', style: AppStyle.sectionTitle),
+                  const SizedBox(height: 8),
+                  const Text('Discover a generated community member.',
+                      style: AppStyle.body),
+                  const SizedBox(height: 12),
+                  CommunityProfileCard(loadUser: loadCommunityProfile),
                 ],
               ),
             ),

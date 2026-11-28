@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'screens/about_screen.dart';
 import 'screens/home_screen.dart';
 import 'theme/app_style.dart';
+import 'widgets/community_profile_card.dart';
 
 void main() => runApp(const CampusCompanionApp());
 
 class CampusCompanionApp extends StatelessWidget {
-  const CampusCompanionApp({super.key});
+  const CampusCompanionApp({super.key, this.loadCommunityProfile});
+
+  final RandomUserLoader? loadCommunityProfile;
 
   static const String title = 'Campus Companion: Connected Campus Hub';
 
@@ -19,7 +22,7 @@ class CampusCompanionApp extends StatelessWidget {
       theme: AppStyle.lightTheme(),
       initialRoute: '/',
       routes: {
-        '/': (context) => const HomeScreen(),
+        '/': (context) => HomeScreen(loadCommunityProfile: loadCommunityProfile),
         '/about': (context) => const AboutScreen(),
       },
     );

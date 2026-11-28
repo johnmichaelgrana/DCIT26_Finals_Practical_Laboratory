@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:campus_companion_finals/data/student_data.dart';
-import 'package:campus_companion_finals/main.dart';
 import 'package:campus_companion_finals/screens/about_screen.dart';
 import 'package:campus_companion_finals/screens/home_screen.dart';
 import 'package:campus_companion_finals/screens/profile_screen.dart';
 
+import 'support/test_app.dart';
+
 Future<void> launch(WidgetTester tester) async {
-  await tester.pumpWidget(const CampusCompanionApp());
+  await tester.pumpWidget(testApp);
   await tester.pumpAndSettle();
 }
 

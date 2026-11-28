@@ -7,19 +7,23 @@ navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 7
+## Development status — Phase 8
 
 - Implemented at source level: branded scrollable Home, separate My Profile
   with all six original fictional student fields, About named route, reusable
   Drawer with Home/About entries and selected states, stack-style navigation,
   and return to the original Home route. Shared Material 3 theme is preserved.
 - Prepared: HTTP dependency declaration, Android main-manifest template with
-  INTERNET permission, lint configuration, Git ignore rules and 29 tests
-  (21 foundation/navigation/model/list tests and eight resource detail tests).
+  INTERNET permission, lint configuration, Git ignore rules and 52 tests
+  (29 prior tests and 23 new model, HTTP service and widget tests).
 - Implemented at source level: immutable campus resource model, three sample
   resources, selectable resource cards in the existing Home scroll view,
   and a reusable resource detail screen with constructor-based object passing.
-- Pending: live API features (Lab 7), remote publication and evidence (Lab 8).
+- Implemented at source level: typed Random User model, HTTP service,
+  response validation, automatic initial request, generated community preview,
+  network avatar, refresh, timeout, loading and basic error/retry.
+- Pending: community detail navigation and further error-handling refinement
+  (Phase 9), live API verification, remote publication and evidence (Lab 8).
 - Verification: source inspection and structural checks only. Flutter and Dart
   were not available in the source-authoring environment. Dependency resolution,
   Flutter analysis, test execution, Android compilation and runtime are unverified.
@@ -48,6 +52,30 @@ AppBar back, Android back and Back to Resources pop the route, retaining the
 original Home and its scroll position. No new data is fetched or hard-coded
 inside the detail screen. The prepared tests verify all three selections,
 return paths and responsive layouts.
+
+## Community profile — Lab 7 (Phase 8)
+
+`RandomUserService` performs an HTTPS GET at `https://randomuser.me/api` with
+one result and top-level field filtering. Its default timeout is 15 seconds.
+The response status, JSON structure, results and essential name/image fields
+are checked before a typed `RandomUser` is returned. Missing individual detail
+fields become empty strings for later display fallbacks. The `login` object can
+still contain unwanted nested fields in the transient response, but only username
+and UUID are mapped. No raw response is stored or logged.
+
+`CommunityProfileCard` fetches once in `initState`, not `build`. Refresh and
+Retry request new data, and a loading guard prevents simultaneous requests.
+Mounted checks protect disposed widgets. A failed refresh retains the previous
+profile and identifies it as such. `UserAvatar` uses `Image.network`, a loading
+indicator and an icon fallback. Home's student and resource sections do not
+require connectivity. Profile detail selection is intentionally deferred to Phase 9.
+
+Tests use `MockClient`, fixture JSON and injected loaders/avatars. Earlier
+navigation and layout tests use a controlled offline result so no live HTTP
+request is necessary. Avatar tests inspect the image configuration and builder
+behavior; real network image loading is still unverified. All tests are prepared,
+not executed here. Live API behavior and Android permissions must be verified
+in the group's Flutter environment.
 
 ## Setup and run (for the group's Flutter development environment)
 
@@ -96,7 +124,7 @@ is imported from the optional handoff bundle, commit the SDK-generated platform
 files and integration changes separately instead of recreating that same commit.
 Create the actual GitHub repository using the instructor's visibility setting,
 configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 7.
+No remote push or group contribution is claimed in Phase 8.
 
 ## Group information
 
@@ -108,9 +136,10 @@ No remote push or group contribution is claimed in Phase 7.
 ## Data notice
 
 The student identity is fictional sample information from the Midterm. Campus
-resource data is illustrative, and future community profiles will be
-synthetic data from the Random User API, not verified real identities. Password,
-salt and hash fields will not be retained in the application model or displayed.
+resource data is illustrative, and community profiles are synthetic data from
+the Random User API, not verified real identities. Password, salt and hash
+fields are not retained in the application model or displayed. Test fixtures
+contain only dummy values for those fields to exercise the parser.
 
 ## Final submission
 
@@ -118,4 +147,4 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 7 development package is not the official submission.
+This Phase 8 development package is not the official submission.

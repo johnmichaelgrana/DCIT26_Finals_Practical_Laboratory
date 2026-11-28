@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Required for the planned Lab 7 networking implementation.
+  # Required for the Lab 7 networking implementation.
   http: ^1.2.0
 
 dev_dependencies:

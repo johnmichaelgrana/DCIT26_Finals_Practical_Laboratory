@@ -56,8 +56,9 @@ class AboutScreen extends StatelessWidget {
                       'Flutter application designed to provide access to sample '
                       'student information, campus resources and generated '
                       'community profiles. This version includes navigation and '
-                      'selectable campus resources with individual details. '
-                      'Community features follow in later phases.',
+                      'selectable campus resources with individual details, '
+                      'and a generated community profile preview with refresh. '
+                      'Community profile details follow in the next phase.',
                       style: AppStyle.body,
                     ),
                   ),
@@ -80,7 +81,7 @@ class AboutScreen extends StatelessWidget {
                         SizedBox(height: 8),
                         Text('Student information is fictional. Campus '
                             'resources are illustrative, and community profiles '
-                            'will use generated sample data, not verified identities.',
+                            'use generated sample data, not verified identities.',
                             style: AppStyle.body),
                       ],
                     ),

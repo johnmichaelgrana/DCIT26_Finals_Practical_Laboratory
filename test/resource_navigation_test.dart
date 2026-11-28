@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:campus_companion_finals/data/campus_resources.dart';
-import 'package:campus_companion_finals/main.dart';
 import 'package:campus_companion_finals/models/campus_resource.dart';
 import 'package:campus_companion_finals/screens/home_screen.dart';
 import 'package:campus_companion_finals/screens/resource_detail_screen.dart';
 import 'package:campus_companion_finals/theme/app_style.dart';
+
+import 'support/test_app.dart';
 
 Finder get homeScroll => find.byKey(const ValueKey('homeScroll'));
 Finder get detailScroll => find.byKey(const ValueKey('resourceDetailScroll'));
@@ -20,7 +21,7 @@ void viewport(WidgetTester tester, Size size) {
 }
 
 Future<void> launch(WidgetTester tester) async {
-  await tester.pumpWidget(const CampusCompanionApp());
+  await tester.pumpWidget(testApp);
   await tester.pumpAndSettle();
 }
 
