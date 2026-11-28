@@ -11,9 +11,14 @@ import 'resource_detail_screen.dart';
 
 // Lab 5: Home is the root route. Future feature sections share this scroll view.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.loadCommunityProfile});
+  const HomeScreen({
+    super.key,
+    this.loadCommunityProfile,
+    this.communityAvatarBuilder,
+  });
 
   final RandomUserLoader? loadCommunityProfile;
+  final Widget Function(String url)? communityAvatarBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -155,7 +160,10 @@ class HomeScreen extends StatelessWidget {
                   const Text('Discover a generated community member.',
                       style: AppStyle.body),
                   const SizedBox(height: 12),
-                  CommunityProfileCard(loadUser: loadCommunityProfile),
+                  CommunityProfileCard(
+                    loadUser: loadCommunityProfile,
+                    avatarBuilder: communityAvatarBuilder,
+                  ),
                 ],
               ),
             ),

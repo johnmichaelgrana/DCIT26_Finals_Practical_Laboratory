@@ -8,9 +8,14 @@ import 'widgets/community_profile_card.dart';
 void main() => runApp(const CampusCompanionApp());
 
 class CampusCompanionApp extends StatelessWidget {
-  const CampusCompanionApp({super.key, this.loadCommunityProfile});
+  const CampusCompanionApp({
+    super.key,
+    this.loadCommunityProfile,
+    this.communityAvatarBuilder,
+  });
 
   final RandomUserLoader? loadCommunityProfile;
+  final Widget Function(String url)? communityAvatarBuilder;
 
   static const String title = 'Campus Companion: Connected Campus Hub';
 
@@ -22,7 +27,10 @@ class CampusCompanionApp extends StatelessWidget {
       theme: AppStyle.lightTheme(),
       initialRoute: '/',
       routes: {
-        '/': (context) => HomeScreen(loadCommunityProfile: loadCommunityProfile),
+        '/': (context) => HomeScreen(
+          loadCommunityProfile: loadCommunityProfile,
+          communityAvatarBuilder: communityAvatarBuilder,
+        ),
         '/about': (context) => const AboutScreen(),
       },
     );

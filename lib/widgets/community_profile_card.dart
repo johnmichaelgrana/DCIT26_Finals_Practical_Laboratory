@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/random_user.dart';
+import '../screens/community_profile_screen.dart';
 import '../services/random_user_service.dart';
 import '../theme/app_style.dart';
 import 'user_avatar.dart';
@@ -36,25 +37,30 @@ class _CommunityProfileCardState extends State<CommunityProfileCard> {
       _loading = true;
       _error = null;
     });
+    RandomUser? nextUser;
+    String? failure;
     try {
       final loader = widget.loadUser ?? const RandomUserService().fetch;
-      final user = await loader();
-      if (!mounted) return;
-      setState(() => _user = user);
+      nextUser = await loader();
     } on RandomUserException catch (error) {
-      if (!mounted) return;
-      setState(() => _error = error.message);
+      failure = error.message;
     } catch (_) {
-      if (!mounted) return;
-      setState(() => _error = 'Unable to load the profile. Please try again.');
+      failure = 'Unable to load the profile. Please try again.';
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          if (nextUser != null) _user = nextUser;
+          _error = failure;
+          _loading = false;
+        });
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final user = _user;
+    final avatarBuilder = widget.avatarBuilder;
     return Container(
       key: const ValueKey('communityProfileCard'),
       decoration: AppStyle.panel(),
@@ -63,26 +69,58 @@ class _CommunityProfileCardState extends State<CommunityProfileCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (user != null) ...[
-            Center(child: widget.avatarBuilder?.call(user.pictureUrl) ??
-                UserAvatar(key: ValueKey(user.pictureUrl), url: user.pictureUrl)),
-            const SizedBox(height: 12),
-            Text(user.fullName,
-                key: const ValueKey('communityName'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppStyle.ink, fontSize: 22,
-                    fontWeight: FontWeight.w700)),
-            const SizedBox(height: 4),
-            const Text('Generated sample profile', textAlign: TextAlign.center,
-                style: TextStyle(color: AppStyle.muted, fontSize: 12)),
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                key: const ValueKey('openCommunityProfile'),
+                borderRadius: BorderRadius.circular(12),
+                // Capture the displayed object, even if a refresh is pending.
+                onTap: () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (context) => CommunityProfileScreen(
+                      user: user,
+                      avatarBuilder: avatarBuilder,
+                    ),
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(child: avatarBuilder?.call(user.pictureUrl) ??
+                          UserAvatar(key: ValueKey(user.pictureUrl), url: user.pictureUrl)),
+                      const SizedBox(height: 12),
+                      Text(user.fullName,
+                          key: const ValueKey('communityName'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: AppStyle.ink, fontSize: 22,
+                              fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 4),
+                      const Text('Generated sample profile', textAlign: TextAlign.center,
+                          style: TextStyle(color: AppStyle.muted, fontSize: 12)),
+                      const SizedBox(height: 12),
+                      const Text('View profile details', textAlign: TextAlign.center,
+                          style: TextStyle(color: AppStyle.green,
+                              fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
           if (_loading) ...[
             if (user != null) const SizedBox(height: 12),
             const Center(child: SizedBox(width: 28, height: 28,
                 child: CircularProgressIndicator(strokeWidth: 3))),
             const SizedBox(height: 12),
-            Text(user == null ? 'Loading community profile...' :
-                'Refreshing community profile...', textAlign: TextAlign.center,
-                style: AppStyle.body),
+            Semantics(
+              liveRegion: true,
+              child: Text(user == null ? 'Loading community profile...' :
+                  'Refreshing community profile...', textAlign: TextAlign.center,
+                  style: AppStyle.body),
+            ),
           ],
           if (_error != null) ...[
             if (user != null) const SizedBox(height: 12),
@@ -93,7 +131,10 @@ class _CommunityProfileCardState extends State<CommunityProfileCard> {
                 style: const TextStyle(color: AppStyle.ink,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
-            Text(_error!, textAlign: TextAlign.center, style: AppStyle.body),
+            Semantics(
+              liveRegion: true,
+              child: Text(_error!, textAlign: TextAlign.center, style: AppStyle.body),
+            ),
             if (user != null) const Text('Previous profile is still displayed.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppStyle.muted, fontSize: 12)),

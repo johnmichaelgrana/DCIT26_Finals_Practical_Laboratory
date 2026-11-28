@@ -57,8 +57,8 @@ class AboutScreen extends StatelessWidget {
                       'student information, campus resources and generated '
                       'community profiles. This version includes navigation and '
                       'selectable campus resources with individual details, '
-                      'and a generated community profile preview with refresh. '
-                      'Community profile details follow in the next phase.',
+                      'and generated community profiles with refresh, details '
+                      'and recoverable error states.',
                       style: AppStyle.body,
                     ),
                   ),
