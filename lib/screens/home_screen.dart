@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../data/campus_resources.dart';
 import '../data/student_data.dart';
 import '../theme/app_style.dart';
 import '../widgets/app_drawer.dart';
+import '../widgets/resource_card.dart';
 import 'profile_screen.dart';
 
 // Lab 5: Home is the root route. Future feature sections share this scroll view.
@@ -111,6 +113,27 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
+                  ),
+                  const SizedBox(height: AppStyle.sectionSpacing),
+                  const Text('Campus Resources', style: AppStyle.sectionTitle),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Explore facilities and student services.',
+                    style: AppStyle.body,
+                  ),
+                  const SizedBox(height: 12),
+                  // The three cards share Home's scroll view. A second
+                  // vertical ListView would add an unnecessary scrollable.
+                  for (final resource in campusResources) ...[
+                    ResourceCard(
+                      key: ValueKey(resource.id),
+                      resource: resource,
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  const Text(
+                    'Illustrative campus resource data and ratings.',
+                    style: TextStyle(color: AppStyle.muted, fontSize: 12),
                   ),
                 ],
               ),

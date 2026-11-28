@@ -7,16 +7,19 @@ navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 5
+## Development status — Phase 6
 
 - Implemented at source level: branded scrollable Home, separate My Profile
   with all six original fictional student fields, About named route, reusable
   Drawer with Home/About entries and selected states, stack-style navigation,
   and return to the original Home route. Shared Material 3 theme is preserved.
 - Prepared: HTTP dependency declaration, Android main-manifest template with
-  INTERNET permission, lint configuration, Git ignore rules and 13 tests
-  (four foundation tests and nine navigation/responsive tests).
-- Pending: campus resources (Lab 6), live API features (Lab 7), remote
+  INTERNET permission, lint configuration, Git ignore rules and 21 tests
+  (13 existing tests and eight resource model/list/layout tests).
+- Implemented at source level: immutable campus resource model, three sample
+  resources and reusable resource cards in the existing Home scroll view.
+- Pending: resource selection and detail navigation (Lab 6), live API features
+  (Lab 7), remote
   publication and evidence (Lab 8).
 - Verification: source inspection and structural checks only. Flutter and Dart
   were not available in the source-authoring environment. Dependency resolution,
@@ -30,6 +33,17 @@ or the AppBar back control. The Drawer closes before navigating. Selecting its
 current entry only closes the Drawer. About is pushed onto the existing Home
 route; its Home menu entry and Go Home button pop back to that route rather
 than recreating it. This preserves Home's scroll position and future API state.
+
+## Campus resources — Lab 6 (Phase 6)
+
+The immutable `CampusResource` model contains an ID, title, description and
+rating. The constant `campusResources` collection contains three illustrative
+records. Home renders reusable `ResourceCard` widgets from this collection in
+its existing scrollable column. Cards display the title, ID and rating, with
+icons determined by resource ID. The description is stored in each object.
+There is no nested vertical scroll view and no network request for this data.
+Cards are intentionally display-only in Phase 6; selection, constructor-based
+object passing and the Resource Detail screen are reserved for Phase 7.
 
 ## Setup and run (for the group's Flutter development environment)
 
@@ -78,7 +92,7 @@ is imported from the optional handoff bundle, commit the SDK-generated platform
 files and integration changes separately instead of recreating that same commit.
 Create the actual GitHub repository using the instructor's visibility setting,
 configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 5.
+No remote push or group contribution is claimed in Phase 6.
 
 ## Group information
 
@@ -90,7 +104,7 @@ No remote push or group contribution is claimed in Phase 5.
 ## Data notice
 
 The student identity is fictional sample information from the Midterm. Campus
-resource data will be illustrative, and future community profiles will be
+resource data is illustrative, and future community profiles will be
 synthetic data from the Random User API, not verified real identities. Password,
 salt and hash fields will not be retained in the application model or displayed.
 
@@ -100,4 +114,4 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 5 development package is not the official submission.
+This Phase 6 development package is not the official submission.

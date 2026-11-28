@@ -55,8 +55,9 @@ class AboutScreen extends StatelessWidget {
                       'Campus Companion: Connected Campus Hub is a student-focused '
                       'Flutter application designed to provide access to sample '
                       'student information, campus resources and generated '
-                      'community profiles. This version implements navigation; '
-                      'resource and community features follow in later phases.',
+                      'community profiles. This version includes navigation and '
+                      'a campus resource list. Resource details and community '
+                      'features follow in later phases.',
                       style: AppStyle.body,
                     ),
                   ),
@@ -77,7 +78,7 @@ class AboutScreen extends StatelessWidget {
                         Text('Data notice', style: TextStyle(color: AppStyle.green,
                             fontWeight: FontWeight.w700)),
                         SizedBox(height: 8),
-                        Text('Student information is fictional. Planned campus '
+                        Text('Student information is fictional. Campus '
                             'resources are illustrative, and community profiles '
                             'will use generated sample data, not verified identities.',
                             style: AppStyle.body),
