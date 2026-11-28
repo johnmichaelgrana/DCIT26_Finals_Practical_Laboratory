@@ -7,20 +7,19 @@ navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 6
+## Development status — Phase 7
 
 - Implemented at source level: branded scrollable Home, separate My Profile
   with all six original fictional student fields, About named route, reusable
   Drawer with Home/About entries and selected states, stack-style navigation,
   and return to the original Home route. Shared Material 3 theme is preserved.
 - Prepared: HTTP dependency declaration, Android main-manifest template with
-  INTERNET permission, lint configuration, Git ignore rules and 21 tests
-  (13 existing tests and eight resource model/list/layout tests).
+  INTERNET permission, lint configuration, Git ignore rules and 29 tests
+  (21 foundation/navigation/model/list tests and eight resource detail tests).
 - Implemented at source level: immutable campus resource model, three sample
-  resources and reusable resource cards in the existing Home scroll view.
-- Pending: resource selection and detail navigation (Lab 6), live API features
-  (Lab 7), remote
-  publication and evidence (Lab 8).
+  resources, selectable resource cards in the existing Home scroll view,
+  and a reusable resource detail screen with constructor-based object passing.
+- Pending: live API features (Lab 7), remote publication and evidence (Lab 8).
 - Verification: source inspection and structural checks only. Flutter and Dart
   were not available in the source-authoring environment. Dependency resolution,
   Flutter analysis, test execution, Android compilation and runtime are unverified.
@@ -34,7 +33,7 @@ current entry only closes the Drawer. About is pushed onto the existing Home
 route; its Home menu entry and Go Home button pop back to that route rather
 than recreating it. This preserves Home's scroll position and future API state.
 
-## Campus resources — Lab 6 (Phase 6)
+## Campus resources — Lab 6 (Phase 7)
 
 The immutable `CampusResource` model contains an ID, title, description and
 rating. The constant `campusResources` collection contains three illustrative
@@ -42,8 +41,13 @@ records. Home renders reusable `ResourceCard` widgets from this collection in
 its existing scrollable column. Cards display the title, ID and rating, with
 icons determined by resource ID. The description is stored in each object.
 There is no nested vertical scroll view and no network request for this data.
-Cards are intentionally display-only in Phase 6; selection, constructor-based
-object passing and the Resource Detail screen are reserved for Phase 7.
+Each card is selectable. Home uses Navigator.push and MaterialPageRoute to
+pass the exact selected CampusResource to one ResourceDetailScreen constructor.
+The detail screen displays the ID, title, description and rating from that object.
+AppBar back, Android back and Back to Resources pop the route, retaining the
+original Home and its scroll position. No new data is fetched or hard-coded
+inside the detail screen. The prepared tests verify all three selections,
+return paths and responsive layouts.
 
 ## Setup and run (for the group's Flutter development environment)
 
@@ -92,7 +96,7 @@ is imported from the optional handoff bundle, commit the SDK-generated platform
 files and integration changes separately instead of recreating that same commit.
 Create the actual GitHub repository using the instructor's visibility setting,
 configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 6.
+No remote push or group contribution is claimed in Phase 7.
 
 ## Group information
 
@@ -114,4 +118,4 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 6 development package is not the official submission.
+This Phase 7 development package is not the official submission.

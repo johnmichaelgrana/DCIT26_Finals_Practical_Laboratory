@@ -6,6 +6,7 @@ import '../theme/app_style.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/resource_card.dart';
 import 'profile_screen.dart';
+import 'resource_detail_screen.dart';
 
 // Lab 5: Home is the root route. Future feature sections share this scroll view.
 class HomeScreen extends StatelessWidget {
@@ -128,6 +129,16 @@ class HomeScreen extends StatelessWidget {
                     ResourceCard(
                       key: ValueKey(resource.id),
                       resource: resource,
+                      onTap: () {
+                        Navigator.push<void>(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (context) => ResourceDetailScreen(
+                              resource: resource,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                     const SizedBox(height: 12),
                   ],

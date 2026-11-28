@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:campus_companion_finals/data/campus_resources.dart';
 import 'package:campus_companion_finals/main.dart';
-import 'package:campus_companion_finals/screens/home_screen.dart';
 import 'package:campus_companion_finals/theme/app_style.dart';
 import 'package:campus_companion_finals/widgets/resource_card.dart';
 
@@ -63,14 +62,17 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Phase 6 cards do not navigate before Phase 7', (tester) async {
+  testWidgets('All resource cards expose selectable InkWell targets',
+      (tester) async {
     await launch(tester);
-    final home = tester.element(find.byType(HomeScreen));
-    await reveal(tester, 'RES-002');
-    await tester.tap(find.text('Computer Laboratory'));
-    await tester.pumpAndSettle();
-    expect(tester.element(find.byType(HomeScreen)), same(home));
-    expect(ModalRoute.of(home)!.canPop, isFalse);
+    for (final resource in campusResources) {
+      final card = find.byKey(ValueKey(resource.id));
+      final target = find.descendant(of: card, matching: find.byType(InkWell));
+      expect(target, findsOneWidget);
+      expect(tester.widget<InkWell>(target).onTap, isNotNull);
+      expect(find.descendant(of: card,
+          matching: find.byIcon(Icons.chevron_right)), findsOneWidget);
+    }
   });
 
   testWidgets('Resources remain readable on a narrow phone with large text',

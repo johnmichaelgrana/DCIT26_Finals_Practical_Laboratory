@@ -56,8 +56,8 @@ class AboutScreen extends StatelessWidget {
                       'Flutter application designed to provide access to sample '
                       'student information, campus resources and generated '
                       'community profiles. This version includes navigation and '
-                      'a campus resource list. Resource details and community '
-                      'features follow in later phases.',
+                      'selectable campus resources with individual details. '
+                      'Community features follow in later phases.',
                       style: AppStyle.body,
                     ),
                   ),
