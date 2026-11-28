@@ -2,33 +2,28 @@
 
 DCIT 26 — Application Development and Emerging Technologies | Finals Practical
 
-A Flutter and Dart application planned around Laboratory Activities 5–8: built-in
+A Flutter and Dart application built around Laboratory Activities 5–8: built-in
 navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 9
+## Development status — Phase 10 (integrated source)
 
-- Implemented at source level: branded scrollable Home, separate My Profile
-  with all six original fictional student fields, About named route, reusable
-  Drawer with Home/About entries and selected states, stack-style navigation,
-  and return to the original Home route. Shared Material 3 theme is preserved.
-- Prepared: HTTP dependency declaration, Android main-manifest template with
-  INTERNET permission, lint configuration, Git ignore rules and 66 tests
-  (52 prior tests and 14 new detail/navigation and recovery tests).
-- Implemented at source level: immutable campus resource model, three sample
-  resources, selectable resource cards in the existing Home scroll view,
-  and a reusable resource detail screen with constructor-based object passing.
-- Implemented at source level: typed Random User model, HTTP service,
-  response validation, automatic initial request, generated community preview,
-  network avatar, refresh, timeout, loading and readable error/retry.
-- Implemented at source level: selectable community profile, exact selected-user
-  detail route, all required detail fields, missing-value fallbacks and back
-  navigation. Loading/error announcements use live-region semantics.
-- Pending: live API verification, remote publication and evidence (Lab 8).
-- Verification: source inspection and structural checks only. Flutter and Dart
-  were not available in the source-authoring environment. Dependency resolution,
-  Flutter analysis, test execution, Android compilation and runtime are unverified.
+All five screens and the Lab 5–7 application requirements are represented in
+source: Home, My Profile, About, Resource Detail and Community Profile Detail.
+The app uses one root Navigator, shared Material 3 styling, local resource data
+and a separate asynchronous community-profile component.
+
+Phase 10 consolidates all five page bodies into `CampusPageBody`, preserving
+per-route scroll keys, padding, safe areas and the 640 logical-pixel width limit.
+Three integrated widget tests connect the actual HTTP service to controlled
+HTTP responses and exercise the combined navigation, resource and API flows.
+There are 69 prepared tests in total; none have been executed in this environment.
+
+Pending: SDK-generated Android platform files, dependency resolution, Flutter
+analysis, automated test execution, Android runtime and live API verification,
+GitHub publication, actual group information and submission evidence.
+This is a source-integration package, not a verified runnable Android project.
 
 ## Navigation — Lab 5
 
@@ -39,7 +34,7 @@ current entry only closes the Drawer. About is pushed onto the existing Home
 route; its Home menu entry and Go Home button pop back to that route rather
 than recreating it. This preserves Home's scroll position and API state.
 
-## Campus resources — Lab 6 (Phase 7)
+## Campus resources — Lab 6
 
 The immutable `CampusResource` model contains an ID, title, description and
 rating. The constant `campusResources` collection contains three illustrative
@@ -55,7 +50,7 @@ original Home and its scroll position. No new data is fetched or hard-coded
 inside the detail screen. The prepared tests verify all three selections,
 return paths and responsive layouts.
 
-## Community profile — Lab 7 (Phase 9)
+## Community profile — Lab 7
 
 `RandomUserService` performs an HTTPS GET at `https://randomuser.me/api` with
 one result and top-level field filtering. Its default timeout is 15 seconds.
@@ -81,7 +76,9 @@ leaves the previous profile selectable. No detail-screen fetch is performed.
 
 Tests use `MockClient`, fixture JSON and injected loaders/avatars. Earlier
 navigation and layout tests use a controlled offline result so no live HTTP
-request is necessary. Avatar tests inspect the image configuration and builder
+request is necessary. Integrated tests additionally exercise the service-to-widget path with MockClient,
+all five screens, offline navigation, retry and a pending request across routes.
+Avatar tests inspect the image configuration and builder
 behavior; real network image loading is still unverified. All tests are prepared,
 not executed here. Live API behavior and Android permissions must be verified
 in the group's Flutter environment.
@@ -133,7 +130,7 @@ is imported from the optional handoff bundle, commit the SDK-generated platform
 files and integration changes separately instead of recreating that same commit.
 Create the actual GitHub repository using the instructor's visibility setting,
 configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 9.
+No remote push or group contribution is claimed in Phase 10.
 
 ## Group information
 
@@ -156,4 +153,4 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 9 development package is not the official submission.
+This Phase 10 development package is not the official submission.

@@ -14,7 +14,7 @@ class AppDrawer extends StatelessWidget {
     if (route == currentRoute) return;
 
     if (route == '/') {
-      // Return to the original Home, preserving its element and future state.
+      // Return to the original Home, preserving its element and community state.
       navigator.popUntil((entry) => entry.isFirst);
     } else {
       navigator.pushNamed<void>('/about');
