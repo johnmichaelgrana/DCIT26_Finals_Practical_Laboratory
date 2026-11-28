@@ -7,7 +7,7 @@ navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 10 (integrated source)
+## Development status — Phase 11 (UI/UX refinement)
 
 All five screens and the Lab 5–7 application requirements are represented in
 source: Home, My Profile, About, Resource Detail and Community Profile Detail.
@@ -18,7 +18,14 @@ Phase 10 consolidates all five page bodies into `CampusPageBody`, preserving
 per-route scroll keys, padding, safe areas and the 640 logical-pixel width limit.
 Three integrated widget tests connect the actual HTTP service to controlled
 HTTP responses and exercise the combined navigation, resource and API flows.
-There are 69 prepared tests in total; none have been executed in this environment.
+Phase 11 refines all five screens and the Drawer, centralizes typography and
+semantic accents, adds accessible heading roles and wrapping icon/text actions,
+and distinguishes the outlined Refresh action from the prominent Retry action.
+Loading and error panels have distinct visual treatments; failed refresh still
+retains the selectable previous profile. Avatar loading and failure have
+specific accessibility labels. The original student data, resource records,
+primary palette, API service and navigation behavior are unchanged.
+There are 73 prepared tests in total; none have been executed in this environment.
 
 Pending: SDK-generated Android platform files, dependency resolution, Flutter
 analysis, automated test execution, Android runtime and live API verification,
@@ -130,7 +137,7 @@ is imported from the optional handoff bundle, commit the SDK-generated platform
 files and integration changes separately instead of recreating that same commit.
 Create the actual GitHub repository using the instructor's visibility setting,
 configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 10.
+No remote push or group contribution is claimed in Phase 11.
 
 ## Group information
 
@@ -153,4 +160,4 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 10 development package is not the official submission.
+This Phase 11 development package is not the official submission.

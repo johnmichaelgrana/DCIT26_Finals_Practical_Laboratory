@@ -11,6 +11,27 @@ class AppStyle {
   static const Color muted = Color(0xFF52665B);
   static const Color line = Color(0xFFDCE6DF);
 
+  // Semantic accent colors complement (not replace) the Midterm palette.
+  static const Color rating = Color(0xFFA16C16);
+  static const Color error = Color(0xFFA24738);
+  static const Color errorSurface = Color(0xFFFCEAE6);
+  static const Color errorBorder = Color(0xFFD6A29B);
+  static const double panelRadius = 16;
+  static const double buttonRadius = 12;
+  static const double cardSpacing = 12;
+
+  static const TextStyle detailTitle = TextStyle(
+    color: ink, fontSize: 22, fontWeight: FontWeight.w700,
+  );
+  static const TextStyle cardTitle = TextStyle(
+    color: ink, fontSize: 16, fontWeight: FontWeight.w600,
+  );
+  static const TextStyle label = TextStyle(
+    color: green, fontSize: 13, fontWeight: FontWeight.w700,
+  );
+  static const TextStyle caption = TextStyle(
+    color: muted, fontSize: 13, height: 1.35,
+  );
   static const TextStyle sectionTitle = TextStyle(
     color: green,
     fontSize: 20,
@@ -27,7 +48,7 @@ class AppStyle {
     return BoxDecoration(
       color: color,
       border: Border.all(color: line),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(panelRadius),
     );
   }
 
@@ -37,11 +58,33 @@ class AppStyle {
       foregroundColor: Colors.white,
       minimumSize: const Size(0, 48),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(buttonRadius)),
       elevation: 0,
       textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
     );
   }
+  // Refresh is a secondary action; retry remains visually prominent.
+  static ButtonStyle secondaryButton() => ElevatedButton.styleFrom(
+    backgroundColor: Colors.white,
+    foregroundColor: green,
+    minimumSize: const Size(0, 48),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(buttonRadius)),
+    side: const BorderSide(color: green),
+    elevation: 0,
+    textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+  );
+
+  // Wrap lets icon/label actions remain usable at increased text scales.
+  static Widget actionLabel(String label, IconData icon) => Wrap(
+    alignment: WrapAlignment.center,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    spacing: 8,
+    runSpacing: 4,
+    children: [ExcludeSemantics(child: Icon(icon, size: 20)),
+      Text(label, textAlign: TextAlign.center)],
+  );
+
   static const double maxContentWidth = 640;
   static const double pagePadding = 16;
   static const double sectionSpacing = 24;
@@ -60,6 +103,8 @@ class AppStyle {
         onPrimary: Colors.white,
         surface: Colors.white,
         onSurface: ink,
+        error: error,
+        onError: Colors.white,
       ),
       scaffoldBackgroundColor: background,
       appBarTheme: const AppBarTheme(
@@ -73,6 +118,7 @@ class AppStyle {
           fontWeight: FontWeight.w600,
         ),
       ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: green),
       elevatedButtonTheme: ElevatedButtonThemeData(style: primaryButton()),
     );
   }

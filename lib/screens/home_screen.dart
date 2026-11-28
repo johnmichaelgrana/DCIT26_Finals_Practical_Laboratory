@@ -38,6 +38,10 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const ExcludeSemantics(
+                  child: Icon(Icons.school_outlined, color: AppStyle.green, size: 32),
+                ),
+                const SizedBox(height: 12),
                 const Text(
                   'CONNECTED CAMPUS HUB',
                   style: TextStyle(
@@ -62,7 +66,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppStyle.sectionSpacing),
-          const Text('My Profile', style: AppStyle.sectionTitle),
+          const CampusSectionHeading('My Profile'),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(16),
@@ -91,7 +95,7 @@ class HomeScreen extends StatelessWidget {
                               )),
                           SizedBox(height: 4),
                           Text(StudentData.course,
-                              style: TextStyle(color: AppStyle.muted)),
+                              style: AppStyle.caption),
                         ],
                       ),
                     ),
@@ -108,19 +112,19 @@ class HomeScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  child: const Text('Open Profile'),
+                  child: AppStyle.actionLabel('Open Profile', Icons.arrow_forward),
                 ),
               ],
             ),
           ),
           const SizedBox(height: AppStyle.sectionSpacing),
-          const Text('Campus Resources', style: AppStyle.sectionTitle),
+          const CampusSectionHeading('Campus Resources'),
           const SizedBox(height: 8),
           const Text(
             'Explore facilities and student services.',
-            style: AppStyle.body,
+            style: AppStyle.caption,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppStyle.cardSpacing),
           // The three cards share Home's scroll view. A second
           // vertical ListView would add an unnecessary scrollable.
           for (final resource in campusResources) ...[
@@ -138,17 +142,17 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppStyle.cardSpacing),
           ],
           const Text(
             'Illustrative campus resource data and ratings.',
-            style: TextStyle(color: AppStyle.muted, fontSize: 12),
+            style: AppStyle.caption,
           ),
           const SizedBox(height: AppStyle.sectionSpacing),
-          const Text('Community Profile', style: AppStyle.sectionTitle),
+          const CampusSectionHeading('Community Profile'),
           const SizedBox(height: 8),
           const Text('Discover a generated community member.',
-              style: AppStyle.body),
+              style: AppStyle.caption),
           const SizedBox(height: 12),
           CommunityProfileCard(
             loadUser: loadCommunityProfile,

@@ -44,11 +44,7 @@ class ResourceDetailScreen extends StatelessWidget {
                 Text(
                   resource.title,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: AppStyle.ink,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: AppStyle.detailTitle,
                 ),
                 const SizedBox(height: 12),
                 Wrap(
@@ -57,7 +53,7 @@ class ResourceDetailScreen extends StatelessWidget {
                   spacing: 6,
                   children: [
                     const ExcludeSemantics(
-                      child: Icon(Icons.star, color: Color(0xFFA16C16)),
+                      child: Icon(Icons.star, color: AppStyle.rating),
                     ),
                     Text('$rating / 5', style: AppStyle.body),
                   ],
@@ -72,6 +68,8 @@ class ResourceDetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const CampusSectionHeading('Resource Information'),
+                const SizedBox(height: 16),
                 _field('Resource ID', resource.id),
                 const Divider(height: 24, color: AppStyle.line),
                 _field('Description', resource.description),
@@ -84,13 +82,13 @@ class ResourceDetailScreen extends StatelessWidget {
           const Text(
             'Illustrative campus resource data',
             textAlign: TextAlign.center,
-            style: TextStyle(color: AppStyle.muted, fontSize: 12),
+            style: AppStyle.caption,
           ),
           const SizedBox(height: AppStyle.sectionSpacing),
           ElevatedButton(
             key: const ValueKey('resourceBack'),
             onPressed: () => Navigator.pop(context),
-            child: const Text('Back to Resources'),
+            child: AppStyle.actionLabel('Back to Resources', Icons.arrow_back),
           ),
         ],
       ),
@@ -103,11 +101,7 @@ class ResourceDetailScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: AppStyle.green,
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-          ),
+          style: AppStyle.label,
         ),
         const SizedBox(height: 6),
         Text(value, style: AppStyle.body),

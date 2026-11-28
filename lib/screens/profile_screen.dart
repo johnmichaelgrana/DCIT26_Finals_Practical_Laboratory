@@ -20,7 +20,7 @@ class ProfileScreen extends StatelessWidget {
           ElevatedButton(
             key: const ValueKey('profileGoHome'),
             onPressed: () => Navigator.pop(context),
-            child: const Text('Go Home'),
+            child: AppStyle.actionLabel('Go Home', Icons.home_outlined),
           ),
         ],
       ),

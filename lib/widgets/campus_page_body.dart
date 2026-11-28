@@ -37,3 +37,16 @@ class CampusPageBody extends StatelessWidget {
     );
   }
 }
+
+// A visible heading with a matching accessibility heading role.
+class CampusSectionHeading extends StatelessWidget {
+  const CampusSectionHeading(this.title, {super.key});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(title, style: AppStyle.sectionTitle),
+  );
+}

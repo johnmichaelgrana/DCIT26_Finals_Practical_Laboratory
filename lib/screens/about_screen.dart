@@ -40,7 +40,7 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppStyle.sectionSpacing),
-          const Text('About this application', style: AppStyle.sectionTitle),
+          const CampusSectionHeading('About this application'),
           const SizedBox(height: 12),
           Container(
             decoration: AppStyle.panel(),
@@ -57,7 +57,7 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppStyle.sectionSpacing),
-          const Text('Laboratory Integration', style: AppStyle.sectionTitle),
+          const CampusSectionHeading('Laboratory Integration'),
           const SizedBox(height: 12),
           _laboratory('05', 'Navigation', Icons.alt_route),
           _laboratory('06', 'Passing Data', Icons.layers_outlined),
@@ -66,12 +66,11 @@ class AboutScreen extends StatelessWidget {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: AppStyle.panel(),
+            decoration: AppStyle.panel(color: AppStyle.paleGreen),
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Data notice', style: TextStyle(color: AppStyle.green,
-                    fontWeight: FontWeight.w700)),
+                CampusSectionHeading('Data notice'),
                 SizedBox(height: 8),
                 Text('Student information is fictional. Campus '
                     'resources are illustrative, and community profiles '
@@ -84,7 +83,7 @@ class AboutScreen extends StatelessWidget {
           ElevatedButton(
             key: const ValueKey('aboutGoHome'),
             onPressed: () => Navigator.popUntil(context, (route) => route.isFirst),
-            child: const Text('Go Home'),
+            child: AppStyle.actionLabel('Go Home', Icons.home_outlined),
           ),
         ],
       ),
@@ -93,7 +92,7 @@ class AboutScreen extends StatelessWidget {
 
   Widget _laboratory(String number, String title, IconData icon) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: AppStyle.cardSpacing),
       padding: const EdgeInsets.all(12),
       decoration: AppStyle.panel(),
       child: Row(
@@ -106,9 +105,9 @@ class AboutScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Laboratory $number',
-                    style: const TextStyle(color: AppStyle.muted, fontSize: 12)),
+                    style: AppStyle.caption),
                 const SizedBox(height: 4),
-                Text(title, style: AppStyle.body),
+                Text(title, style: AppStyle.cardTitle),
               ],
             ),
           ),

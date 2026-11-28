@@ -36,13 +36,12 @@ class CommunityProfileScreen extends StatelessWidget {
                   user.fullName,
                   key: const ValueKey('communityDetailName'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppStyle.ink,
-                      fontSize: 22, fontWeight: FontWeight.w700),
+                  style: AppStyle.detailTitle,
                 ),
                 const SizedBox(height: 4),
                 const Text('Generated sample profile',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppStyle.muted, fontSize: 12)),
+                    style: AppStyle.caption),
               ],
             ),
           ),
@@ -65,17 +64,21 @@ class CommunityProfileScreen extends StatelessWidget {
           Container(
             decoration: AppStyle.panel(color: AppStyle.paleGreen),
             padding: const EdgeInsets.all(16),
-            child: const Text(
-              'This profile contains generated sample data and does '
-              'not represent a verified real person.',
-              style: AppStyle.body,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CampusSectionHeading('Data notice'),
+                SizedBox(height: 8),
+                Text('This profile contains generated sample data and does '
+                    'not represent a verified real person.', style: AppStyle.body),
+              ],
             ),
           ),
           const SizedBox(height: AppStyle.sectionSpacing),
           ElevatedButton(
             key: const ValueKey('communityDetailBack'),
             onPressed: () => Navigator.pop(context),
-            child: const Text('Go Home'),
+            child: AppStyle.actionLabel('Go Home', Icons.home_outlined),
           ),
         ],
       ),
@@ -88,7 +91,7 @@ class CommunityProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(title, style: AppStyle.sectionTitle),
+            CampusSectionHeading(title),
             for (final field in fields) ...[
               const Divider(height: 24, color: AppStyle.line),
               field,
@@ -106,8 +109,7 @@ class CommunityProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: const TextStyle(color: AppStyle.muted,
-                    fontSize: 13, fontWeight: FontWeight.w700)),
+                Text(label, style: AppStyle.label),
                 const SizedBox(height: 4),
                 Text(value.trim().isEmpty ? 'Not provided' : value,
                     key: ValueKey('communityDetail$label'),

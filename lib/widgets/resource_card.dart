@@ -28,14 +28,12 @@ class ResourceCard extends StatelessWidget {
   final CampusResource resource;
   final VoidCallback onTap;
 
-  static const Color _ratingColor = Color(0xFFA16C16);
-
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppStyle.panelRadius),
         side: const BorderSide(color: AppStyle.line),
       ),
       clipBehavior: Clip.antiAlias,
@@ -64,28 +62,24 @@ class ResourceCard extends StatelessWidget {
                   children: [
                     Text(
                       resource.title,
-                      style: const TextStyle(
-                        color: AppStyle.ink,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: AppStyle.cardTitle,
                     ),
                     const SizedBox(height: 4),
                     Text(
                       resource.id,
-                      style: const TextStyle(color: AppStyle.muted, fontSize: 12),
+                      style: AppStyle.caption,
                     ),
                     const SizedBox(height: 8),
                     Row(
                       children: [
                         const ExcludeSemantics(
-                          child: Icon(Icons.star, size: 16, color: _ratingColor),
+                          child: Icon(Icons.star, size: 16, color: AppStyle.rating),
                         ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             'Rating: ${resource.rating.toStringAsFixed(1)} / 5',
-                            style: const TextStyle(color: AppStyle.muted, fontSize: 13),
+                            style: AppStyle.caption,
                           ),
                         ),
                       ],
@@ -95,7 +89,7 @@ class ResourceCard extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               const ExcludeSemantics(
-                child: Icon(Icons.chevron_right, color: AppStyle.muted),
+                child: Icon(Icons.chevron_right, color: AppStyle.green),
               ),
             ],
           ),

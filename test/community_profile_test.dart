@@ -164,10 +164,12 @@ void main() {
     final image = tester.widget<Image>(finder);
     final context = tester.element(finder);
     expect((image.image as NetworkImage).url, 'https://example.com/avatar.jpg');
+    expect(image.semanticLabel, 'Generated community profile picture');
     const child = SizedBox();
     expect(image.loadingBuilder!(context, child, null), same(child));
-    expect(image.loadingBuilder!(context, child,
-        const ImageChunkEvent(cumulativeBytesLoaded: 1)), isA<ColoredBox>());
+    final loading = image.loadingBuilder!(context, child,
+        const ImageChunkEvent(cumulativeBytesLoaded: 1)) as ColoredBox;
+    expect((loading.child as Semantics).properties.label, 'Loading profile picture');
     final fallback = image.errorBuilder!(context, Exception('image unavailable'), null);
     expect(fallback.key, const ValueKey('avatarFallback'));
     await tester.pumpWidget(const SizedBox.shrink());

@@ -73,7 +73,7 @@ class _CommunityProfileCardState extends State<CommunityProfileCard> {
               color: Colors.transparent,
               child: InkWell(
                 key: const ValueKey('openCommunityProfile'),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppStyle.buttonRadius),
                 // Capture the displayed object, even if a refresh is pending.
                 onTap: () => Navigator.push<void>(
                   context,
@@ -95,15 +95,25 @@ class _CommunityProfileCardState extends State<CommunityProfileCard> {
                       Text(user.fullName,
                           key: const ValueKey('communityName'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppStyle.ink, fontSize: 22,
-                              fontWeight: FontWeight.w700)),
+                          style: AppStyle.detailTitle),
                       const SizedBox(height: 4),
                       const Text('Generated sample profile', textAlign: TextAlign.center,
-                          style: TextStyle(color: AppStyle.muted, fontSize: 12)),
+                          style: AppStyle.caption),
                       const SizedBox(height: 12),
-                      const Text('View profile details', textAlign: TextAlign.center,
-                          style: TextStyle(color: AppStyle.green,
-                              fontWeight: FontWeight.w600)),
+                      Container(
+                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: AppStyle.paleGreen,
+                          borderRadius: BorderRadius.circular(AppStyle.buttonRadius),
+                        ),
+                        child: DefaultTextStyle(
+                          style: AppStyle.label,
+                          child: IconTheme(
+                            data: const IconThemeData(color: AppStyle.green),
+                            child: AppStyle.actionLabel('View profile details', Icons.arrow_forward),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -112,39 +122,69 @@ class _CommunityProfileCardState extends State<CommunityProfileCard> {
           ],
           if (_loading) ...[
             if (user != null) const SizedBox(height: 12),
-            const Center(child: SizedBox(width: 28, height: 28,
-                child: CircularProgressIndicator(strokeWidth: 3))),
-            const SizedBox(height: 12),
-            Semantics(
-              liveRegion: true,
-              child: Text(user == null ? 'Loading community profile...' :
-                  'Refreshing community profile...', textAlign: TextAlign.center,
-                  style: AppStyle.body),
+            Container(
+              key: const ValueKey('communityLoadingPanel'),
+              decoration: AppStyle.panel(color: AppStyle.paleGreen),
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                children: [
+                  const SizedBox(width: 28, height: 28,
+                      child: CircularProgressIndicator(strokeWidth: 3,
+                          color: AppStyle.green)),
+                  const SizedBox(height: 12),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(user == null ? 'Loading community profile...' :
+                        'Refreshing community profile...', textAlign: TextAlign.center,
+                        style: AppStyle.body),
+                  ),
+                ],
+              ),
             ),
           ],
           if (_error != null) ...[
             if (user != null) const SizedBox(height: 12),
-            const Icon(Icons.error_outline, color: Color(0xFFA24738), size: 28),
-            const SizedBox(height: 8),
-            Text(user == null ? 'Unable to load profile' : 'Refresh unsuccessful',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppStyle.ink,
-                    fontWeight: FontWeight.w700)),
-            const SizedBox(height: 6),
-            Semantics(
-              liveRegion: true,
-              child: Text(_error!, textAlign: TextAlign.center, style: AppStyle.body),
+            Container(
+              key: const ValueKey('communityErrorPanel'),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppStyle.errorSurface,
+                border: Border.all(color: AppStyle.errorBorder),
+                borderRadius: BorderRadius.circular(AppStyle.buttonRadius),
+              ),
+              child: Semantics(
+                liveRegion: true,
+                child: Column(
+                  children: [
+                    const ExcludeSemantics(child: Icon(Icons.error_outline,
+                        color: AppStyle.error, size: 28)),
+                    const SizedBox(height: 8),
+                    Text(user == null ? 'Unable to load profile' : 'Refresh unsuccessful',
+                        textAlign: TextAlign.center,
+                        style: AppStyle.cardTitle.copyWith(color: AppStyle.error)),
+                    const SizedBox(height: 6),
+                    Text(_error!, textAlign: TextAlign.center, style: AppStyle.body),
+                    if (user != null) ...[
+                      const SizedBox(height: 8),
+                      const Text('Previous profile is still displayed.',
+                          textAlign: TextAlign.center, style: AppStyle.caption),
+                    ],
+                  ],
+                ),
+              ),
             ),
-            if (user != null) const Text('Previous profile is still displayed.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppStyle.muted, fontSize: 12)),
           ],
           const SizedBox(height: 16),
           ElevatedButton(
             key: const ValueKey('communityRefresh'),
             onPressed: _loading ? null : _load,
-            child: Text(_loading ? (user == null ? 'Loading...' : 'Refreshing...') :
-                (_error != null ? 'Retry' : 'Refresh')),
+            style: !_loading && _error == null
+                ? AppStyle.secondaryButton() : AppStyle.primaryButton(),
+            child: AppStyle.actionLabel(
+              _loading ? (user == null ? 'Loading...' : 'Refreshing...') :
+                  (_error != null ? 'Retry' : 'Refresh'),
+              Icons.refresh,
+            ),
           ),
         ],
       ),

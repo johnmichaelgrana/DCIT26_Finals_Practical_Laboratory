@@ -51,12 +51,13 @@ class AppDrawer extends StatelessWidget {
                 ],
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Text('Navigation', style: TextStyle(color: AppStyle.muted)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Semantics(header: true, child: const Text('Navigation', style: AppStyle.label)),
             ),
             _entry(context, '/', 'Home', Icons.home_outlined),
             _entry(context, '/about', 'About', Icons.info_outline),
+            const Divider(height: 24, indent: 16, endIndent: 16, color: AppStyle.line),
             const Padding(
               padding: EdgeInsets.all(16),
               child: Text('DCIT 26 — Finals Practical\nLaboratory Activities 5–8',
@@ -80,8 +81,11 @@ class AppDrawer extends StatelessWidget {
         selectedColor: AppStyle.green,
         iconColor: AppStyle.muted,
         textColor: AppStyle.ink,
-        leading: Icon(icon),
-        title: Text(label),
+        leading: Icon(icon, color: selected ? AppStyle.green : AppStyle.muted),
+        minVerticalPadding: 12,
+        title: Text(label, style: TextStyle(
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+        )),
         trailing: selected ? const Icon(Icons.check) : null,
         onTap: () => _go(context, route),
       ),
