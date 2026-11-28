@@ -7,17 +7,29 @@ navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 4
+## Development status — Phase 5
 
-- Implemented at source level: application entry point, root Home route, shared
-  Material 3 theme, responsive welcome layout and fictional student data.
+- Implemented at source level: branded scrollable Home, separate My Profile
+  with all six original fictional student fields, About named route, reusable
+  Drawer with Home/About entries and selected states, stack-style navigation,
+  and return to the original Home route. Shared Material 3 theme is preserved.
 - Prepared: HTTP dependency declaration, Android main-manifest template with
-  INTERNET permission, lint configuration, Git ignore rules and four tests.
-- Pending: navigation and Drawer (Lab 5), campus resources (Lab 6), live API
-  features (Lab 7), remote publication and evidence (Lab 8).
-- Verification: manual source review and structural checks only. Flutter and Dart
+  INTERNET permission, lint configuration, Git ignore rules and 13 tests
+  (four foundation tests and nine navigation/responsive tests).
+- Pending: campus resources (Lab 6), live API features (Lab 7), remote
+  publication and evidence (Lab 8).
+- Verification: source inspection and structural checks only. Flutter and Dart
   were not available in the source-authoring environment. Dependency resolution,
   Flutter analysis, test execution, Android compilation and runtime are unverified.
+
+## Navigation — Lab 5
+
+One root Navigator registers `/` and `/about`. Home opens My Profile with
+`Navigator.push` and `MaterialPageRoute`; Profile returns with `Navigator.pop`
+or the AppBar back control. The Drawer closes before navigating. Selecting its
+current entry only closes the Drawer. About is pushed onto the existing Home
+route; its Home menu entry and Go Home button pop back to that route rather
+than recreating it. This preserves Home's scroll position and future API state.
 
 ## Setup and run (for the group's Flutter development environment)
 
@@ -66,7 +78,7 @@ is imported from the optional handoff bundle, commit the SDK-generated platform
 files and integration changes separately instead of recreating that same commit.
 Create the actual GitHub repository using the instructor's visibility setting,
 configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 4.
+No remote push or group contribution is claimed in Phase 5.
 
 ## Group information
 
@@ -88,4 +100,4 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 4 development package is not the official submission.
+This Phase 5 development package is not the official submission.
