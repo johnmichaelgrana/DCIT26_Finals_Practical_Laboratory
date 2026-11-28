@@ -1,0 +1,40 @@
+# Flutter and Dart generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+**/doc/api/
+
+# Android local and generated configuration
+android/.gradle/
+android/local.properties
+android/**/build/
+android/captures/
+android/key.properties
+**/GeneratedPluginRegistrant.java
+**/generated_plugin_registrant.dart
+
+# Local IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# Never commit credentials or signing material
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Local handoff files and archives
+*.zip
+*.bundle
