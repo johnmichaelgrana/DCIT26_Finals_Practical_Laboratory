@@ -7,35 +7,21 @@ navigation, structured campus resources and selected-object details, generated
 community profiles from the Random User API, and Git/GitHub version control.
 The design and fictional student identity are adapted from the Midterm Student Hub.
 
-## Development status — Phase 12 (source audit and test preparation)
+## Development status — Phase 13 integrated source handoff
 
 All five screens and the Lab 5–7 application requirements are represented in
 source: Home, My Profile, About, Resource Detail and Community Profile Detail.
 The app uses one root Navigator, shared Material 3 styling, local resource data
-and a separate asynchronous community-profile component.
-
-Phase 10 consolidates all five page bodies into `CampusPageBody`, preserving
-per-route scroll keys, padding, safe areas and the 640 logical-pixel width limit.
-Three integrated widget tests connect the actual HTTP service to controlled
-HTTP responses and exercise the combined navigation, resource and API flows.
-Phase 11 refines all five screens and the Drawer, centralizes typography and
-semantic accents, adds accessible heading roles and wrapping icon/text actions,
-and distinguishes the outlined Refresh action from the prominent Retry action.
-Loading and error panels have distinct visual treatments; failed refresh still
-retains the selectable previous profile. Avatar loading and failure have
-specific accessibility labels. The original student data, resource records,
-primary palette, API service and navigation behavior are unchanged.
-Phase 12 audits the complete source and test suite. It tightens HTTPS image
-URL validation, rejects API error envelopes, adds pre-first-frame avatar loading,
-allows more toolbar space at increased text sizes, and improves test visibility
-handling. There are 78 prepared test cases in total; none have been executed
-in this environment. See `AUDIT_REPORT.md` for the requirement
-mapping and unresolved runtime and submission checks.
+and a separate asynchronous community-profile component. The Phase 12 audit
+and all 78 prepared automated tests are preserved in the application and test
+source without changes. The separate technical audit report remains available
+in the Phase 12 archive and Git history, rather than in this handoff project.
 
 Pending: SDK-generated Android platform files, dependency resolution, Flutter
 analysis, automated test execution, Android runtime and live API verification,
 GitHub publication, actual group information and submission evidence.
 This is a source-integration package, not a verified runnable Android project.
+No Flutter or Dart SDK was available in the source-development environment.
 
 ## Navigation — Lab 5
 
@@ -59,7 +45,7 @@ Each card is selectable. Home uses Navigator.push and MaterialPageRoute to
 pass the exact selected CampusResource to one ResourceDetailScreen constructor.
 The detail screen displays the ID, title, description and rating from that object.
 AppBar back, Android back and Back to Resources pop the route, retaining the
-original Home and its scroll position. No new data is fetched or hard-coded
+original Home and its scroll position when content dimensions remain unchanged. No new data is fetched or hard-coded
 inside the detail screen. The prepared tests verify all three selections,
 return paths and responsive layouts.
 
@@ -99,52 +85,63 @@ in the group's Flutter environment.
 
 ## Setup and run (for the group's Flutter development environment)
 
-This is a **source-integration package**, not a complete SDK-generated Android
-project. The instructor requires a fresh Flutter project. Use the installed SDK
-(minimum declared Dart 3.2 and Flutter 3.16; actual compatibility is unverified).
+Extract `Campus_Companion_Finals_Integrated.zip`. It contains the
+`campus_companion_finals/` source folder and a sibling Git history bundle.
+Use a fresh Flutter project as required by the instructor. The declared minimum
+SDK constraints are Dart 3.2 and Flutter 3.16; compatibility and dependency
+resolution have not been tested here.
 
-1. Create a new project in a separate directory (not over the reference Midterm):
+1. In a separate workspace, create a new Flutter Android project (not over
+   the extracted source or the Midterm project):
    `flutter create --platforms=android campus_companion_finals`
-2. In the newly generated project, replace its starter `lib/`, `test/`,
-   `pubspec.yaml`, `analysis_options.yaml` and `README.md` with the supplied files.
-   Keep the generated Android scaffolding, `.metadata` and other SDK files.
-   Merge the supplied `.gitignore` rules with the generated rules; do not discard
-   platform-specific ignores. Remove obsolete starter tests if any remain.
-3. In the generated `android/app/src/main/AndroidManifest.xml`, ensure this
-   declaration is a direct child of `manifest`, outside `application`:
+2. Replace the generated starter `lib/`, `test/`, `pubspec.yaml`,
+   `analysis_options.yaml` and `README.md` with the supplied versions.
+   Replace the starter directories, rather than leaving old tests alongside
+   the supplied tests. Keep the SDK-generated Android files and `.metadata`.
+   Merge the supplied `.gitignore` with the generated rules.
+3. In the generated `android/app/src/main/AndroidManifest.xml`, ensure the
+   following permission appears exactly once as a direct child of `manifest`,
+   outside `application`:
    `<uses-permission android:name="android.permission.INTERNET" />`.
-   Set the application label to `Campus Companion` if desired. The supplied
-   manifest is a reference overlay; merge the permission rather than overwriting
-   SDK-specific activity or application attributes. Retain the generated activity,
-   resources, Gradle configuration and embedding settings.
-4. From the generated project root run `flutter pub get`, `flutter analyze`,
-   `flutter test`, then `flutter run` with an Android emulator or device selected.
-   Keep the generated `pubspec.lock` in the application repository and final ZIP.
+   Set the application label to `Campus Companion`. The supplied manifest is
+   only a reference overlay: do not overwrite the generated activity, themes,
+   resources or embedding attributes. Keep the SDK-generated Gradle files.
+4. From the integrated project root, run `flutter pub get`, `flutter analyze`,
+   `flutter test`, and `flutter run` with an Android device or emulator selected.
+   Keep the generated `pubspec.lock` in the repository and final submission.
 
 ## Version control — Lab 8
 
-Use the newly created project as the repository root. Review `git status` and
-`git remote -v`; initialize Git with `git init` only if no repository exists.
-Review `.gitignore` and staged files before committing. Do not stage credentials,
-private signing material, or generated build output.
+The sibling `Campus_Companion_Finals_Phase_13.bundle` contains the complete
+local source-development Git history, including the Phase 13 handoff commit.
+It is optional to import, but preserve genuine development history and record
+actual group contributions. It contains no GitHub remote publication evidence.
 
-Record the real initial structure and later feature changes using meaningful
-commits. Suggested commands for a newly initialized project:
+To retain this history, clone the bundle from the extracted ZIP's outer folder
+into a new, unused workspace path, for example:
 
 ```sh
-git status
-git add .
-git diff --cached --stat
-git commit -m "Initialize Flutter project foundation"
-git log --oneline
+git clone -b main Campus_Companion_Finals_Phase_13.bundle ../campus_companion_finals_working
 ```
 
-Use the actual contributor's configured Git identity. If an initial source commit
-is imported from the optional handoff bundle, commit the SDK-generated platform
-files and integration changes separately instead of recreating that same commit.
-Create the actual GitHub repository using the instructor's visibility setting,
-configure the correct remote, push and verify the latest commit and project files.
-No remote push or group contribution is claimed in Phase 12.
+In this alternative workflow, create the fresh Flutter project separately as
+in step 1 above, then copy the SDK-generated Android scaffolding, `.metadata`
+and other required platform configuration into the cloned working tree. Keep
+its supplied `lib/`, `test/`, YAML files and README. Merge ignore rules and the
+manifest permission as in steps 2–3. Do not copy the fresh project's `.git`
+folder or overwrite the cloned repository's `.git` directory. Run step 4 from
+the integrated clone and commit the real scaffolding and integration changes.
+The clone's `origin` initially points to the local bundle, not GitHub.
+
+For a new group-managed repository, use `git init` only if no repository
+exists. In either workflow, use the actual contributor's configured Git
+identity and check `git status`, `git remote -v`, and staged files before
+committing. Record genuine member contributions and meaningful commits.
+Do not stage signing keys, credentials, build outputs or the handoff bundle.
+Create the group's actual GitHub repository with instructor-directed visibility;
+add its remote or replace the bundle remote as appropriate, push, and verify
+the latest commit and project files on GitHub. No remote push or individual
+group contribution is claimed in this handoff.
 
 ## Group information
 
@@ -167,4 +164,9 @@ The official final ZIP must contain the complete tested Flutter project, this
 completed README, required assets and an `evidence/` folder with actual running
 application and GitHub screenshots. Use the instructor's group-specific filename:
 `DCIT26_FINALS_CAMPUS_COMPANION_<GROUPNAME>.zip`.
-This Phase 12 development package is not the official submission.
+This Phase 13 development handoff is not the official submission. Exclude the
+handoff bundle and local Git metadata from the final submission ZIP; preserve
+the actual history in Git and the required screenshots in `evidence/`. If a
+documented service or network interruption prevents pushing, retain the local
+commits and include local history evidence and an explanation here, then push
+when connectivity returns as directed by the instructor.
