@@ -2,15 +2,15 @@
 
 - Group name: SalesMate
 - Members and student numbers: 
- - Jozell Anthony Belandres - 
- - John Michael C. Grana - 202402544
- - John Venmark Ocheda - 202402612
- - John Aldrin Oquindo - 202301877
+ -- Jozell Anthony Belandres - 
+ -- John Michael C. Grana - 202402544
+ -- John Venmark Ocheda - 202402612
+ -- John Aldrin Oquindo - 202301877
 - Contribution map: 
- - Jozell Anthony Belandres - Navigation
- - John Michael C. Grana - Version Control and Testing
- - John Venmark Ocheda - Community Profile
- - John Aldrin Oquindo - Campus Resources
+ -- Jozell Anthony Belandres - Navigation
+ -- John Michael C. Grana - Version Control and Testing
+ -- John Venmark Ocheda - Community Profile
+ -- John Aldrin Oquindo - Campus Resources
 - GitHub repository URL: (https://github.com/johnmichaelgrana/DCIT26_Finals_Practical_Laboratory)
 
 ## Project Setup and Run Instructions
