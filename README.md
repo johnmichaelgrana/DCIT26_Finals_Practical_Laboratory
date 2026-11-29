@@ -2,7 +2,7 @@
 
 - Group name: SalesMate
 - Members and student numbers: 
- - Jozell Anthony Belandres - 
+ - Jozell Anthony Belandres - 202406365
  - John Michael C. Grana - 202402544
  - John Venmark Ocheda - 202402612
  - John Aldrin Oquindo - 202301877
