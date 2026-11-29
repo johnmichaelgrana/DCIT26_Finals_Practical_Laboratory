@@ -34,39 +34,39 @@ Before running the application, ensure that the following are installed:
 
 3. Open the terminal and verify the Flutter installation:
 
-   '''
+   ```
    flutter doctor
-   '''
+   ```
 
 4. If the Android platform files are missing, back up the existing source and test files before generating the platform configuration:
    
-   '''
+   ```
    flutter create --platforms=android .
-   '''
+   ```
 
 5. Ensure that the following permission is declared in `android/app/src/main/AndroidManifest.xml`:
     
-    '''
+    ```
    <uses-permission android:name="android.permission.INTERNET" />
-    '''
+    ```
     
 6. Install the required dependencies:
    
-   '''
+   ```
    flutter pub get
-   '''
+   ```
 
 7. Analyze the source code for errors:
 
-   '''
+   ```
    flutter analyze
-   '''
+   ```
 
 8. Run the automated tests:
    
-   '''
+   ```
    flutter test
-   '''
+   ```
 
 ### Running the Application
 
@@ -74,15 +74,15 @@ Before running the application, ensure that the following are installed:
 
 2. Verify that Flutter detects the device:
    
-   '''
+   ```
    flutter devices
-    '''
+   ```
 
 3. Launch the application:
    
-   '''
+   ```
    flutter run
-   '''
+   ```
 
 4. Once launched, the Campus Companion: Connected Campus Hub Home screen should appear.
 
