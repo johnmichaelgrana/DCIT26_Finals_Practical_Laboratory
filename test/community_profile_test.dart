@@ -206,7 +206,10 @@ void main() {
     expect((waiting.child as Semantics).properties.label, 'Loading profile picture');
     expect(image.loadingBuilder!(context, waiting, null), same(waiting));
     final loading = image.loadingBuilder!(context, child,
-        const ImageChunkEvent(cumulativeBytesLoaded: 1)) as ColoredBox;
+        const ImageChunkEvent(
+  cumulativeBytesLoaded: 1,
+  expectedTotalBytes: 100,
+)) as ColoredBox;
     expect((loading.child as Semantics).properties.label, 'Loading profile picture');
     final fallback = image.errorBuilder!(context, Exception('image unavailable'), null);
     expect(fallback.key, const ValueKey('avatarFallback'));
